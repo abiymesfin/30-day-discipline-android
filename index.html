@@ -150,27 +150,27 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .bar.filled{background:#b9a0ff}
 .bar.today{background:#171821}
 .bar-label{font-size:9px;color:var(--muted)}
-.progress-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.calendar-weekday{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:3px 0 5px}
-.calendar-day{position:relative;min-width:0;min-height:58px;padding:7px 1px 6px;border:1px solid #ebe7f1;border-radius:12px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .15s,border-color .15s;touch-action:manipulation}
-.calendar-day .calendar-date{font-size:14px;font-weight:850;line-height:1.1}
-.calendar-day .calendar-index{font-size:9px;color:var(--muted);line-height:1.1}
-.calendar-day.complete{background:#e0f5e7;border-color:#b6e2c4}
-.calendar-day.complete .calendar-index{color:#347b4f}
-.calendar-day.partial{background:#f1ebff;border-color:#d9cafa}
-.calendar-day.partial .calendar-index{color:#7654bc}
-.calendar-day.today{box-shadow:inset 0 0 0 1.5px #171821}
-.calendar-day.selected{background:#171821;border-color:#171821;color:#fff;box-shadow:0 4px 12px #17182120}
-.calendar-day.selected .calendar-index{color:#ddd7ee}
-.calendar-day.future:not(.selected){background:#faf9fc;color:#a8a4b0}
-.calendar-day.future:not(.selected) .calendar-index{color:#aaa6b3}
+.progress-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 6px;justify-items:center}
+.calendar-weekday{text-align:center;font-size:11px;font-weight:700;color:var(--ink);padding:2px 0 6px}
+.calendar-day{position:relative;width:100%;max-width:40px;aspect-ratio:1/1;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:#f0eef4;color:#5b5c68;display:flex;align-items:center;justify-content:center;transition:transform .12s,box-shadow .15s;touch-action:manipulation;cursor:pointer}
+.calendar-day .calendar-date{font-size:13px;font-weight:700;line-height:1}
+.calendar-day .calendar-index{display:none}
+.calendar-day.level-red{background:#f9a8b4;color:#7f1d2d}
+.calendar-day.level-yellow{background:#fde68a;color:#7a5a00}
+.calendar-day.level-green{background:#9fe3b5;color:#14532d}
+.calendar-day.today{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px #171821}
+.calendar-day.selected{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #171821;transform:scale(1.08)}
+.calendar-day.future:not(.selected){background:transparent;color:#a8a4b0}
 .calendar-day.empty{visibility:hidden;pointer-events:none}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;font-size:11px;color:var(--muted)}
+.calendar-legend span{display:inline-flex;align-items:center;gap:6px}
+.calendar-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .calendar-selected{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;margin-top:13px;border-top:1px solid #f0edf4}
 .calendar-selected-main{min-width:0}
 .calendar-selected-title{font-size:12px;font-weight:850}
 .calendar-selected-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
 .calendar-view-btn{border:0;background:#f0eaff;color:#6544bd;border-radius:11px;font-size:11px;font-weight:850;padding:10px 11px;white-space:nowrap}
-@media(max-width:365px){.calendar-day{min-height:52px;border-radius:10px}.calendar-day .calendar-date{font-size:13px}.calendar-day .calendar-index{font-size:8px}.progress-calendar{gap:4px}}
+@media(max-width:365px){.calendar-day .calendar-date{font-size:12px}.progress-calendar{gap:8px 4px}}
 
 .profile-top{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;margin:19px 0 15px}
 .profile-avatar{width:63px;height:63px;border-radius:50%;display:grid;place-items:center;background:#f0eaff;color:#6c50c8;flex:none}
@@ -278,14 +278,13 @@ html[data-theme="dark"] .habit-row,html[data-theme="dark"] .empty-card,html[data
 html[data-theme="dark"] .empty-icon,html[data-theme="dark"] .row-icon,html[data-theme="dark"] .profile-avatar{background:#302940;color:#c7b2ff}
 html[data-theme="dark"] .check-btn{background:#242530;border-color:#494a59;color:#171821}
 html[data-theme="dark"] .check-btn.checked{background:#c7b2ff;border-color:#c7b2ff}
-html[data-theme="dark"] .calendar-day{background:#1c1d26;border-color:#323342}
-html[data-theme="dark"] .calendar-day.complete{background:#244333;border-color:#386c4c}
-html[data-theme="dark"] .calendar-day.complete .calendar-index{color:#a3e3b8}
-html[data-theme="dark"] .calendar-day.partial{background:#302640;border-color:#5a467f}
-html[data-theme="dark"] .calendar-day.partial .calendar-index{color:#d5c0ff}
-html[data-theme="dark"] .calendar-day.selected{background:#c7b2ff;border-color:#c7b2ff;color:#171821}
-html[data-theme="dark"] .calendar-day.selected .calendar-index{color:#312447}
-html[data-theme="dark"] .calendar-day.future:not(.selected){background:#181920;color:#696a78}
+html[data-theme="dark"] .calendar-day{background:#262734;border:0;color:#c9c8d3}
+html[data-theme="dark"] .calendar-day.level-red{background:#7a2f3d;color:#ffd5db}
+html[data-theme="dark"] .calendar-day.level-yellow{background:#7a6420;color:#ffefb3}
+html[data-theme="dark"] .calendar-day.level-green{background:#2f6b45;color:#d3f7df}
+html[data-theme="dark"] .calendar-day.today,html[data-theme="dark"] .calendar-day.selected{box-shadow:0 0 0 2px #1c1d26,0 0 0 3.5px #f3f1fa}
+html[data-theme="dark"] .calendar-day.future:not(.selected){background:transparent;color:#696a78}
+html[data-theme="dark"] .calendar-weekday{color:#f3f1fa}
 html[data-theme="dark"] .bottom-nav{background:#08090d;box-shadow:0 11px 35px #0007}
 html[data-theme="dark"] .nav-btn.active{background:#c7b2ff;color:#171821}
 html[data-theme="dark"] .permission-status{background:#242530;color:#d3d1de}
@@ -312,6 +311,19 @@ html[data-theme="dark"] .close-btn{background:#30313d;color:#f3f1fa}
 .journal-area{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--surface);color:var(--ink);font-size:13px;line-height:1.5}
 .journal-field-label{display:block;font-size:11px;font-weight:850;margin:0 0 7px;color:var(--ink)}
 .journal-field{margin:13px 0}
+.journal-daynav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.journal-daynav button{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.journal-daynav button:disabled{opacity:.35}
+.journal-daynav-label{flex:1;text-align:center;min-width:0}
+.journal-daynav-label strong{display:block;font-size:14px;font-weight:850}
+.journal-daynav-label span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.journal-habit-summary{display:flex;align-items:center;gap:10px;margin:2px 0 4px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.journal-habit-summary .jhs-text{font-size:12px;font-weight:800;white-space:nowrap}
+.journal-habit-summary .jhs-bar{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.journal-habit-summary .jhs-bar i{display:block;height:100%;width:0;border-radius:99px;background:#9a7cf5;transition:width .25s}
+.journal-savebar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;margin-top:14px;padding:10px 74px 10px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.journal-savebar .small-note{margin:7px 0 0;text-align:center}
+@media(min-width:600px){.journal-savebar{bottom:96px}}
 .journal-mood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .mood-choice{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:10px 2px;color:var(--ink);font-size:10px;font-weight:750}
 .mood-choice .mood-emoji{display:block;font-size:20px;margin-bottom:5px}
@@ -576,6 +588,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
     <div class="panel">
       <div class="panel-title"><h3 id="calendarPanelTitle">30-day calendar</h3><span class="count-label" id="calendarRangeLabel">Challenge days</span></div>
       <div class="progress-calendar" id="progressCalendar" aria-label="30-day challenge calendar"></div>
+      <div class="calendar-legend"><span><i style="background:#f9a8b4"></i>Red · half or less</span><span><i style="background:#fde68a"></i>Yellow · over half</span><span><i style="background:#9fe3b5"></i>Green · ≤2 missed</span></div>
       <div class="calendar-selected">
         <div class="calendar-selected-main"><div class="calendar-selected-title" id="calendarSelectedTitle">Day 1</div><div class="calendar-selected-sub" id="calendarSelectedSub">No habits completed</div></div>
         <button class="calendar-view-btn" id="calendarViewHabits" type="button">View day ↗</button>
@@ -590,8 +603,14 @@ html[data-theme="dark"] .coach-send{color:#171821}
   <section class="page" id="page-journal" data-page="journal">
     <div class="page-title">Daily journal</div>
     <p class="page-subtitle">Reflect on your day, record your mood, and plan your next step.</p>
+    <div class="journal-daynav">
+      <button type="button" id="journalPrevDay" aria-label="Previous day">‹</button>
+      <div class="journal-daynav-label"><strong id="journalDayNavTitle">Day 1</strong><span id="journalDayNavSub"></span></div>
+      <button type="button" id="journalNextDay" aria-label="Next day">›</button>
+    </div>
     <div class="panel">
       <div class="panel-title"><h3 id="journalDayTitle">Day 1 reflection</h3><span class="count-label" id="journalDateLabel"></span></div>
+      <div class="journal-habit-summary" id="journalHabitSummary"><span class="jhs-text" id="journalHabitText"></span><div class="jhs-bar"><i id="journalHabitBar"></i></div></div>
       <div class="journal-field">
         <span class="journal-field-label">HOW DID TODAY FEEL?</span>
         <div class="journal-mood" id="journalMoodChoices">
@@ -605,8 +624,10 @@ html[data-theme="dark"] .coach-send{color:#171821}
       <div class="journal-field"><label class="journal-field-label" for="journalEntry">DAILY REFLECTION</label><textarea class="journal-area" id="journalEntry" maxlength="3000" placeholder="What went well today? What did you learn? What was difficult?"></textarea></div>
       <div class="journal-field"><label class="journal-field-label" for="journalWin">ONE WIN TODAY</label><textarea class="journal-area" id="journalWin" rows="2" maxlength="500" placeholder="Write one thing you are proud of..."></textarea></div>
       <div class="journal-field"><label class="journal-field-label" for="journalTomorrow">TOMORROW'S FOCUS</label><textarea class="journal-area" id="journalTomorrow" rows="2" maxlength="500" placeholder="What is one thing you will focus on tomorrow?"></textarea></div>
-      <button type="button" class="primary-btn" id="saveJournalBtn" style="width:100%">Save today's reflection</button>
-      <div class="small-note" id="journalSavedNote">Your journal is saved on this device.</div>
+      <div class="journal-savebar">
+        <button type="button" class="primary-btn" id="saveJournalBtn" style="width:100%">Save today's reflection</button>
+        <div class="small-note" id="journalSavedNote">Your journal is saved on this device.</div>
+      </div>
     </div>
     <button type="button" class="settings-back" id="journalToProgressBtn">← Back to Progress Calendar</button>
   </section>
@@ -1033,6 +1054,15 @@ html[data-theme="dark"] .coach-send{color:#171821}
     for(let d=1;d<=challengeDuration();d++){if(isDayDone(d)){run++;best=Math.max(best,run)}else run=0;}
     return best;
   }
+  // Day color: red = done half or fewer; green = more than half done AND at most 2 missed; yellow = more than half done but 3+ missed.
+  function dayLevel(day){
+    const total=habitsForDay(day).length;
+    if(!total)return '';
+    const done=doneCount(day),missed=total-done;
+    if(done===0&&(isFuture(day)||day===challengeDay()))return '';
+    if(done*2<=total)return 'red';
+    return missed<=2?'green':'yellow';
+  }
   function allDoneDays(){let n=0;for(let d=1;d<=challengeDuration();d++)if(isDayDone(d))n++;return n;}
   function applyTheme(){
     const theme=state.settings?.theme==='dark'?'dark':'light';
@@ -1044,6 +1074,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
   }
   function goPage(name){
+    if(typeof flushJournalDraft==='function')flushJournalDraft();
     if(!document.querySelector(`.page[data-page="${name}"]`)){name='home';}
     document.body.classList.toggle('coach-open',name==='coach');
     document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===name));
@@ -1167,7 +1198,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
     const calendar=$('progressCalendar');
     if(!calendar)return;
     calendar.innerHTML='';
-    const weekdays=['S','M','T','W','T','F','S'];
+    const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
     weekdays.forEach(dayName=>{
       const label=document.createElement('div');
       label.className='calendar-weekday';label.textContent=dayName;
@@ -1179,17 +1210,17 @@ html[data-theme="dark"] .coach-send{color:#171821}
     const endMonth=endDate.toLocaleDateString(undefined,{month:'short',year:'numeric'});
     $('calendarRangeLabel').textContent=startMonth===endMonth?startMonth:`${startMonth} – ${endMonth}`;
     // Pad the first week to the correct weekday, then draw the selected challenge length.
-    for(let i=0;i<startDate.getDay();i++){
+    for(let i=0;i<(startDate.getDay()+6)%7;i++){
       const blank=document.createElement('div');blank.className='calendar-day empty';blank.setAttribute('aria-hidden','true');calendar.append(blank);
     }
     for(let day=1;day<=challengeDuration();day++){
-      const date=checkDate(day),count=doneCount(day),complete=isDayDone(day);
+      const date=checkDate(day),count=doneCount(day);
       const button=document.createElement('button');
       button.type='button';
-      button.className='calendar-day'+(complete?' complete':count?' partial':'')+(day===challengeDay()?' today':'')+(day===selectedDay?' selected':'')+(isFuture(day)?' future':'');
+      button.className='calendar-day'+(dayLevel(day)?' level-'+dayLevel(day):'')+(day===challengeDay()?' today':'')+(day===selectedDay?' selected':'')+(isFuture(day)?' future':'');
       button.setAttribute('aria-label',`Challenge day ${day}, ${formatDate(date,{weekday:'long',month:'short',day:'numeric'})}, ${count} of ${habitsForDay(day).length} habits completed`);
       button.setAttribute('aria-pressed',day===selectedDay?'true':'false');
-      button.innerHTML=`<span class="calendar-date">${dateFromISO(date).getDate()}</span><span class="calendar-index">D${day}</span>`;
+      button.innerHTML=`<span class="calendar-date">${dateFromISO(date).getDate()}</span>`;
       button.title=`Day ${day} · ${formatDate(date)} · ${count}/${habitsForDay(day).length} habits`;
       button.addEventListener('click',()=>{
         selectedDay=day;
@@ -1215,10 +1246,34 @@ html[data-theme="dark"] .coach-send{color:#171821}
     $('profileHabitsInfo').textContent=state.habits.length?`${state.habits.length} habit${state.habits.length===1?'':'s'} created`:'No habits added yet';
   }
   function getDayNote(day=selectedDay){const note=state.notes[String(day)];if(typeof note==='string')return {entry:note,mood:'',win:'',tomorrow:''};return note&&typeof note==='object'?note:{mood:'',entry:'',win:'',tomorrow:''};}
+  var journalShownDay=1,journalDirty=false,journalTimer=null;
+  function collectJournalNote(){return {mood:document.querySelector('.mood-choice.active')?.dataset.mood||'',entry:$('journalEntry').value.trim(),win:$('journalWin').value.trim(),tomorrow:$('journalTomorrow').value.trim(),updatedAt:new Date().toISOString()};}
+  function writeJournalNote(){
+    clearTimeout(journalTimer);journalTimer=null;
+    const note=collectJournalNote();const key=String(journalShownDay);
+    const hadNote=Boolean(state.notes[key]);const blank=!(note.mood||note.entry||note.win||note.tomorrow);
+    journalDirty=false;
+    if(blank&&!hadNote)return false;
+    state.notes[key]=note;persist();return true;
+  }
+  function flushJournalDraft(){if(journalDirty)writeJournalNote();}
+  function scheduleJournalAutosave(){
+    journalDirty=true;clearTimeout(journalTimer);
+    const el=$('journalSavedNote');if(el)el.textContent='Saving…';
+    journalTimer=setTimeout(()=>{if(writeJournalNote()&&$('journalSavedNote'))$('journalSavedNote').textContent='Draft saved automatically ✓';},700);
+  }
   function renderJournal(){
-    const note=getDayNote(selectedDay);const date=checkDate(selectedDay);
+    flushJournalDraft();
+    const note=getDayNote(selectedDay);const date=checkDate(selectedDay);const total=challengeDuration();
+    journalShownDay=selectedDay;
     $('journalDayTitle').textContent=`Day ${selectedDay} reflection`;
     $('journalDateLabel').textContent=formatDate(date,{weekday:'short',month:'short',day:'numeric'});
+    $('journalDayNavTitle').textContent=`Day ${selectedDay} of ${total}`;
+    $('journalDayNavSub').textContent=formatDate(date,{weekday:'long',month:'short',day:'numeric'})+(selectedDay===challengeDay()?' · Today':'');
+    $('journalPrevDay').disabled=selectedDay<=1;$('journalNextDay').disabled=selectedDay>=total;
+    const habitTotal=habitsForDay(selectedDay).length,habitDone=doneCount(selectedDay);
+    $('journalHabitText').textContent=habitTotal?`${habitDone} / ${habitTotal} habits completed`:'No habits for this day';
+    $('journalHabitBar').style.width=habitTotal?Math.round(habitDone/habitTotal*100)+'%':'0%';
     $('journalEntry').value=note.entry||'';$('journalWin').value=note.win||'';$('journalTomorrow').value=note.tomorrow||'';
     document.querySelectorAll('.mood-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.mood===(note.mood||'')));
     const saved=Boolean(note.entry||note.win||note.tomorrow||note.mood);
@@ -1226,8 +1281,13 @@ html[data-theme="dark"] .coach-send{color:#171821}
     $('saveJournalBtn').textContent=`Save Day ${selectedDay} reflection`;
   }
   function saveJournal(){
-    state.notes[String(selectedDay)]={mood:document.querySelector('.mood-choice.active')?.dataset.mood||'',entry:$('journalEntry').value.trim(),win:$('journalWin').value.trim(),tomorrow:$('journalTomorrow').value.trim(),updatedAt:new Date().toISOString()};
-    persist();renderJournal();notify(`Day ${selectedDay} reflection saved.`);
+    journalShownDay=selectedDay;journalDirty=true;writeJournalNote();
+    renderJournal();notify(`Day ${selectedDay} reflection saved.`);
+  }
+  function journalStepDay(delta){
+    flushJournalDraft();
+    const next=clampDay(selectedDay+delta);if(next===selectedDay)return;
+    selectedDay=next;renderJournal();
   }
   function addTemplateHabit(key){
     const templates={
@@ -1535,26 +1595,109 @@ html[data-theme="dark"] .coach-send{color:#171821}
     const pdf=new jsPDF({unit:'pt',format:'a4'});
     const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),M=34,W=pageW-M*2;
     let y=M,page=1;
-    const colors={purple:[91,63,168],light:[246,243,252],line:[220,216,230],ink:[28,27,34],muted:[99,96,108]};
-    const addPage=()=>{pdf.addPage();page++;y=M;};
-    const footer=()=>{pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...colors.muted);pdf.text(`${title}  •  ${page}`,pageW-M,pageH-18,{align:'right'});};
-    const ensure=h=>{if(y+h>pageH-42){footer();addPage();}};
-    const text=(value,x,maxW,size=9,bold=false,color=colors.ink)=>{pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...color);return pdf.splitTextToSize(String(value??'—'),maxW);};
-    pdf.setFillColor(...colors.purple);pdf.roundedRect(M,y,W,54,8,8,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(21);pdf.text(String(title||'30 DAY Challenge Report'),M+16,y+25);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('Progress report',M+16,y+41);y+=68;
-    pdf.setTextColor(...colors.ink);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text(String(report.meta||''),M,y);y+=28;
-    const stats=report.stats||[];const gap=8,cardW=(W-gap*(stats.length-1))/Math.max(1,stats.length);
-    stats.forEach((stat,i)=>{const x=M+i*(cardW+gap);pdf.setFillColor(...colors.light);pdf.setDrawColor(...colors.line);pdf.roundedRect(x,y,cardW,50,6,6,'FD');pdf.setTextColor(...colors.purple);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text(String(stat.value),x+10,y+22);pdf.setTextColor(...colors.muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(String(stat.label),x+10,y+38);});y+=66;
-    const drawTable=(headers,rows,widths)=>{
-      const headerH=24;
-      const drawHeader=()=>{pdf.setFillColor(...colors.purple);pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8);let x=M;headers.forEach((h,i)=>{pdf.rect(x,y,widths[i],headerH,'F');pdf.text(String(h),x+6,y+16,{maxWidth:widths[i]-12});x+=widths[i];});y+=headerH;};
-      ensure(headerH);drawHeader();
-      rows.forEach((row,ri)=>{const lines=row.map((v,i)=>text(v,0,widths[i]-12,8,false));const rowH=Math.max(24,...lines.map(a=>a.length*10+10));if(y+rowH>pageH-42){footer();addPage();drawHeader();}let x=M;row.forEach((v,i)=>{pdf.setFillColor(...(ri%2? [255,255,255]:colors.light));pdf.setDrawColor(...colors.line);pdf.rect(x,y,widths[i],rowH,'FD');pdf.setTextColor(...colors.ink);pdf.setFont('helvetica','normal');pdf.setFontSize(8);lines[i].forEach((line,j)=>pdf.text(line,x+6,y+14+j*10,{maxWidth:widths[i]-12}));x+=widths[i];});y+=rowH;});y+=16;
+    const colors={purple:[91,63,168],light:[246,243,252],line:[220,216,230],ink:[28,27,34],muted:[99,96,108],white:[255,255,255],
+      red:[249,168,180],redInk:[127,29,45],yellow:[253,230,138],yellowInk:[122,90,0],green:[159,227,181],greenInk:[20,83,45],none:[236,233,242],noneInk:[99,96,108]};
+    const levelFill=l=>colors[l]||colors.none, levelInk=l=>colors[l+'Ink']||colors.noneInk;
+    const FONT='Roboto,Arial,Helvetica,"Noto Sans Ethiopic",Nyala,"Abyssinica SIL","Noto Color Emoji","Segoe UI Emoji","Apple Color Emoji",sans-serif';
+    const isSimple=s=>/^[\x20-\x7E\n]*$/.test(s);
+    // Wrap text on a canvas so emoji and Amharic (which the built-in PDF font cannot draw) are rendered by the device's own fonts.
+    const wrapCanvas=(ctx,str,maxPx)=>{
+      const out=[];
+      str.split('\n').forEach(par=>{
+        let cur='';
+        for(const tok of par.split(/(?<=\s)/)){
+          if(ctx.measureText((cur+tok).trimEnd()).width<=maxPx){cur+=tok;continue;}
+          if(cur){out.push(cur.trimEnd());cur='';}
+          if(ctx.measureText(tok.trimEnd()).width<=maxPx){cur=tok;continue;}
+          for(const ch of Array.from(tok)){if(cur&&ctx.measureText(cur+ch).width>maxPx){out.push(cur);cur='';}cur+=ch;}
+        }
+        out.push(cur.trimEnd());
+      });
+      return out;
     };
-    pdf.setTextColor(...colors.ink);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('Habit summary',M,y);y+=10;
-    drawTable(['Habit','Purpose','Completed'],report.habits,[W*.36,W*.46,W*.18]);
-    pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.setTextColor(...colors.ink);pdf.text('Daily check-ins & journal',M,y);y+=10;
-    drawTable(['Day','Check-ins','Mood','Reflection / win / tomorrow'],report.days,[W*.14,W*.16,W*.16,W*.54]);
+    // block(): measures text first (so tables and cards can size themselves), then draw(x,y) places it.
+    const block=(value,maxW,size=9,opts={})=>{
+      const str=String(value==null||value===''?'-':value).replace(/[\u00A0\u202F\u2009]/g,' ').replace(/[•·]/g,'|').replace(/[–—]/g,'-'),bold=Boolean(opts.bold),color=opts.color||colors.ink,lh=Math.round(size*1.45);
+      if(isSimple(str)){
+        pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);
+        const lines=pdf.splitTextToSize(str,maxW);
+        return {h:lines.length*lh,draw:(x,yy)=>{pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...color);lines.forEach((l,i)=>pdf.text(l,x,yy+size+i*lh-lh*0.12));}};
+      }
+      const S=3,cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+      const font=`${bold?'700':'400'} ${size*S}px ${FONT}`;
+      ctx.font=font;
+      const lines=wrapCanvas(ctx,str,maxW*S);
+      cv.width=Math.ceil(maxW*S);cv.height=Math.max(1,lines.length*lh*S);
+      const c2=cv.getContext('2d');c2.font=font;c2.textBaseline='middle';c2.fillStyle=`rgb(${color.join(',')})`;
+      lines.forEach((l,i)=>c2.fillText(l,0,(i+0.5)*lh*S));
+      const url=cv.toDataURL('image/png');
+      return {h:lines.length*lh,draw:(x,yy)=>{pdf.addImage(url,'PNG',x,yy,cv.width/S,cv.height/S);}};
+    };
+    const footer=()=>{pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...colors.muted);pdf.text(`${page}`,pageW-M,pageH-18,{align:'right'});};
+    const addPage=()=>{footer();pdf.addPage();page++;y=M;};
+    const ensure=h=>{if(y+h>pageH-42)addPage();};
+    const heading=t=>{ensure(90);const b=block(t,W,14,{bold:true});b.draw(M,y);y+=b.h+8;};
+    // Title banner
+    pdf.setFillColor(...colors.purple);pdf.roundedRect(M,y,W,54,8,8,'F');
+    block(title||'30 DAY Challenge Report',W-32,20,{bold:true,color:colors.white}).draw(M+16,y+8);
+    block('Progress report',W-32,9,{color:colors.white}).draw(M+16,y+34);
+    y+=68;
+    const meta=block(report.meta||'',W,9,{color:colors.muted});meta.draw(M,y);y+=meta.h+12;
+    // Stat cards
+    const stats=report.stats||[];const gap=8,cardW=(W-gap*(stats.length-1))/Math.max(1,stats.length);
+    stats.forEach((stat,i)=>{const x=M+i*(cardW+gap);pdf.setFillColor(...colors.light);pdf.setDrawColor(...colors.line);pdf.roundedRect(x,y,cardW,50,6,6,'FD');block(stat.value,cardW-16,17,{bold:true,color:colors.purple}).draw(x+10,y+6);block(stat.label,cardW-16,8,{color:colors.muted}).draw(x+10,y+32);});
+    y+=68;
+    // Calendar overview (same colours as the in-app calendar)
+    if(report.calendar){
+      heading('Calendar overview');
+      const cal=report.calendar,cell=W/7,r=12;
+      ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((d,i)=>{pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...colors.muted);pdf.text(d,M+i*cell+cell/2,y+8,{align:'center'});});
+      y+=16;
+      const rows=Math.ceil((cal.offset+cal.days.length)/7);
+      ensure(rows*(r*2+8)+40);
+      cal.days.forEach((d,i)=>{
+        const idx=cal.offset+i,cx=M+(idx%7)*cell+cell/2,cy=y+Math.floor(idx/7)*(r*2+8)+r;
+        pdf.setFillColor(...levelFill(d.level));pdf.circle(cx,cy,r,'F');
+        pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(...levelInk(d.level));pdf.text(String(d.n),cx,cy+3.2,{align:'center'});
+      });
+      y+=rows*(r*2+8)+4;
+      [['red','Red: half or less done'],['yellow','Yellow: more than half, 3+ missed'],['green','Green: more than half, 2 or fewer missed']].forEach((it,i)=>{
+        const lx=M+[0,150,330][i];pdf.setFillColor(...levelFill(it[0]));pdf.circle(lx+4,y+4,4,'F');pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...colors.muted);pdf.text(it[1],lx+13,y+7);
+      });
+      y+=26;
+    }
+    // Habit summary table
+    heading('Habit summary');
+    const widths=[W*.36,W*.46,W*.18],headers=['Habit','Purpose','Completed'];
+    const drawHeader=()=>{let x=M;headers.forEach((h,i)=>{pdf.setFillColor(...colors.purple);pdf.rect(x,y,widths[i],22,'F');block(h,widths[i]-12,8,{bold:true,color:colors.white}).draw(x+6,y+5);x+=widths[i];});y+=22;};
+    ensure(22+30);drawHeader();
+    (report.habits||[]).forEach((row,ri)=>{
+      const cells=row.map((v,i)=>block(v,widths[i]-12,8.5)),rowH=Math.max(...cells.map(c=>c.h))+12;
+      if(y+rowH>pageH-42){addPage();drawHeader();}
+      let x=M;cells.forEach((c,i)=>{pdf.setFillColor(...(ri%2?colors.white:colors.light));pdf.setDrawColor(...colors.line);pdf.rect(x,y,widths[i],rowH,'FD');c.draw(x+6,y+6);x+=widths[i];});
+      y+=rowH;
+    });
+    y+=18;
+    // Daily journal: one card per day
+    heading('Daily journal');
+    (report.days||[]).forEach(d=>{
+      const filled=d.entry||d.win||d.tomorrow||d.mood;
+      const head=[block(`Day ${d.day}  |  ${d.date}`,W*.42,10,{bold:true}),block(`${d.done} / ${d.total} habits`,W*.2,9,{color:colors.muted}),block(d.moodLabel||(filled?'':'No entry'),W*.28,9,{color:d.moodLabel?colors.ink:colors.muted})];
+      const secs=[['REFLECTION',d.entry],['ONE WIN',d.win],["TOMORROW'S FOCUS",d.tomorrow]].filter(s=>s[1]).map(s=>({label:block(s[0],W,7,{bold:true,color:colors.purple}),body:block(s[1],W-22,9)}));
+      const first=secs[0];
+      ensure(30+(first?first.label.h+first.body.h+10:20));
+      pdf.setFillColor(...colors.light);pdf.setDrawColor(...colors.line);pdf.roundedRect(M,y,W,26,5,5,'FD');
+      pdf.setFillColor(...levelFill(d.level));pdf.circle(M+14,y+13,6,'F');
+      head[0].draw(M+28,y+6);head[1].draw(M+W*.5,y+7);head[2].draw(M+W*.7,y+7);
+      y+=32;
+      if(!filled)y-=2;
+      secs.forEach(s=>{
+        ensure(s.label.h+s.body.h+12);
+        pdf.setDrawColor(...levelFill(d.level));pdf.setLineWidth(2);pdf.line(M+3,y,M+3,y+s.label.h+s.body.h+2);pdf.setLineWidth(0.5);
+        s.label.draw(M+12,y);y+=s.label.h+1;s.body.draw(M+12,y);y+=s.body.h+9;
+      });
+      y+=4;
+    });
     footer();
     return pdf.output('blob');
   }
@@ -1585,7 +1728,8 @@ html[data-theme="dark"] .coach-send{color:#171821}
       meta:`${state.profile.name||'Personal challenge'}  •  ${started} – ${ended}  •  Generated ${formatDate(todayISO(),{year:'numeric',month:'long',day:'numeric'})}`,
       stats:[{value:`${overallPercent()}%`,label:'Overall completion'},{value:`${allDoneDays()} / ${duration}`,label:'Days completed'},{value:String(currentStreak()),label:'Current full-day streak'}],
       habits:state.habits.length?state.habits.map(h=>[`${h.emoji||'⭐'} ${h.name}`,h.details||'—',`${Array.from({length:duration},(_,i)=>Boolean((state.checks[String(i+1)]||{})[h.id])).filter(Boolean).length} / ${duration}`]):[['No habits added yet','—','—']],
-      days:Array.from({length:duration},(_,i)=>{const day=i+1,raw=state.notes[String(day)]||{},note=typeof raw==='string'?{entry:raw}:raw;const reflections=[note.entry?`Reflection: ${note.entry}`:'',note.win?`Win: ${note.win}`:'',note.tomorrow?`Tomorrow: ${note.tomorrow}`:''].filter(Boolean).join(' • ');return [`Day ${day}\n${formatDate(checkDate(day),{month:'short',day:'numeric',year:'numeric'})}`,`${doneCount(day)} / ${state.habits.length} habits`,moodLabels[note.mood]||note.mood||'—',reflections||'—'];})
+      calendar:{offset:(dateFromISO(state.startDate).getDay()+6)%7,days:Array.from({length:duration},(_,i)=>({n:dateFromISO(checkDate(i+1)).getDate(),level:dayLevel(i+1)}))},
+      days:Array.from({length:duration},(_,i)=>{const day=i+1,raw=state.notes[String(day)]||{},note=typeof raw==='string'?{entry:raw}:raw;return {day,date:formatDate(checkDate(day),{month:'short',day:'numeric',year:'numeric'}),done:doneCount(day),total:habitsForDay(day).length,level:dayLevel(day),moodLabel:moodLabels[note.mood]||'',mood:note.mood||'',entry:note.entry||'',win:note.win||'',tomorrow:note.tomorrow||''};})
     };
     try{
       const pdfBlob=await makeStructuredPdf(structured, state.profile.challengeTitle||'30 DAY Challenge Report');
@@ -1831,6 +1975,12 @@ html[data-theme="dark"] .coach-send{color:#171821}
   $('habitTemplateGrid').addEventListener('click',e=>{const button=e.target.closest('[data-template]');if(button)addTemplateHabit(button.dataset.template);});
   $('journalMoodChoices').addEventListener('click',e=>{const button=e.target.closest('[data-mood]');if(!button)return;document.querySelectorAll('.mood-choice').forEach(item=>item.classList.toggle('active',item===button));});
   $('saveJournalBtn').addEventListener('click',saveJournal);
+  ['journalEntry','journalWin','journalTomorrow'].forEach(id=>$(id).addEventListener('input',scheduleJournalAutosave));
+  $('journalMoodChoices').addEventListener('click',e=>{if(e.target.closest('[data-mood]'))setTimeout(scheduleJournalAutosave,0);});
+  $('journalPrevDay').addEventListener('click',()=>journalStepDay(-1));
+  $('journalNextDay').addEventListener('click',()=>journalStepDay(1));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushJournalDraft();});
+  window.addEventListener('pagehide',flushJournalDraft);
   $('journalToProgressBtn').addEventListener('click',()=>goPage('progress'));
   $('themeSelect').addEventListener('change',e=>{state.settings.theme=e.target.value==='dark'?'dark':'light';persist();applyTheme();notify(`${state.settings.theme==='dark'?'Dark':'Light'} mode enabled.`);});
   $('closeModal').addEventListener('click',closeModal);

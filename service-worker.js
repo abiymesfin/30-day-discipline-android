@@ -1,4 +1,4 @@
-const CACHE_NAME = 'discipline30-static-v17-fixes';
+const CACHE_NAME = 'discipline30-static-v20-journal';
 const APP_SHELL = ['./', './index.html', './ai-coach-config.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
