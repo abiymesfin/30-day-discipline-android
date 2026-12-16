@@ -77,7 +77,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .week-day.future{opacity:.46}
 .week-face{width:26px;height:26px;display:block}
 .week-face svg{width:100%;height:100%;display:block}
-.mood-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9000}
+.mood-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10001}
+html[data-mood] body .app-loading{background:var(--bg)}
 .mood-rain span{position:absolute;top:-48px;display:block;animation:mood-fall linear forwards}
 .mood-rain svg{width:100%;height:100%;display:block}
 @keyframes mood-fall{to{transform:translate(var(--drift),calc(100vh + 96px)) rotate(var(--turn))}}
@@ -1148,13 +1149,13 @@ html[data-theme="dark"] .coach-send{color:#171821}
     const layer=document.createElement('div');layer.className='mood-rain';layer.setAttribute('aria-hidden','true');
     for(let i=0;i<28;i++){
       const drop=document.createElement('span'),size=18+Math.random()*22;
-      drop.style.cssText=`left:${Math.random()*94}%;width:${size}px;height:${size}px;animation-duration:${2.6+Math.random()*2}s;animation-delay:${Math.random()*1.8}s;--drift:${Math.random()*60-30}px;--turn:${Math.random()*180-90}deg`;
+      drop.style.cssText=`left:${Math.random()*94}%;width:${size}px;height:${size}px;animation-duration:${2.6+Math.random()*2}s;animation-delay:${Math.random()*5-1.5}s;--drift:${Math.random()*60-30}px;--turn:${Math.random()*180-90}deg`;
       drop.innerHTML=calendarFace(mood);
       layer.append(drop);
     }
     document.body.append(layer);
     window.clearTimeout(rainMood.timer);
-    rainMood.timer=window.setTimeout(()=>layer.remove(),6600);
+    rainMood.timer=window.setTimeout(()=>layer.remove(),8500);
   }
   function applyTheme(){
     const theme=state.settings?.theme==='dark'?'dark':'light';
@@ -2132,8 +2133,9 @@ html[data-theme="dark"] .coach-send{color:#171821}
   loadState();
   selectedDay=challengeDay();
   const loadingElapsedMs = Date.now() - (window.__30DayLoadingStartedAt || Date.now());
-  window.setTimeout(()=>{document.getElementById('appLoading')?.classList.add('hidden');document.dispatchEvent(new Event('app-ready'));},Math.max(0,3000-loadingElapsedMs));
+  window.setTimeout(()=>{document.getElementById('appLoading')?.classList.add('hidden');},Math.max(0,3000-loadingElapsedMs));
   renderAll();
+  rainMood(); // starts on the loading screen and continues into the app
   if(window.__30DayRecovered)setTimeout(()=>notify('Saved data could not be read. A copy was kept on this device; you can restore from a backup.'),5200);
   nativeNotificationPlugin=getNativeNotificationPlugin();
   if(nativeNotificationPlugin && state.settings.dailyReminderEnabled) scheduleNativeReminder();
@@ -2143,7 +2145,6 @@ html[data-theme="dark"] .coach-send{color:#171821}
   let shownDate=todayISO();
   function checkNewDay(){if(todayISO()===shownDate)return;shownDate=todayISO();selectedDay=challengeDay();renderAll();}
   window.setInterval(checkNewDay,30000);
-  document.addEventListener('app-ready',rainMood,{once:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNewDay();rainMood();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDailyReminder();});
   window.addEventListener('focus',checkDailyReminder);
