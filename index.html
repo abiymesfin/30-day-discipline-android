@@ -75,6 +75,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .week-day.active .date-num{color:#fff}
 .week-day.active .dot{background:var(--lav)}
 .week-day.future{opacity:.46}
+.week-face{width:26px;height:26px;display:block}
+.week-face svg{width:100%;height:100%;display:block}
+.mood-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9000}
+.mood-rain span{position:absolute;top:-48px;display:block;animation:mood-fall linear forwards}
+.mood-rain svg{width:100%;height:100%;display:block}
+@keyframes mood-fall{to{transform:translate(var(--drift),calc(100vh + 96px)) rotate(var(--turn))}}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 0 13px}
 .section-head h2{font-size:21px;letter-spacing:-.6px;line-height:1.15;margin:0;font-weight:850}
 .section-head p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.4}
@@ -162,6 +168,42 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .calendar-day.selected{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #171821;transform:scale(1.08)}
 .calendar-day.future:not(.selected){background:transparent;color:#a8a4b0}
 .calendar-day.empty{visibility:hidden;pointer-events:none}
+.cal-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:12px;border-radius:13px;background:#f0eef4}
+.cal-styles button{border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:11px;font-weight:850;padding:9px 0}
+.cal-styles button[aria-pressed="true"]{background:#171821;color:#fff}
+html[data-theme="dark"] .cal-styles{background:#262734}
+html[data-theme="dark"] .cal-styles button[aria-pressed="true"]{background:#c7b2ff;color:#171821}
+.progress-calendar.style-box{gap:4px}
+.progress-calendar.style-box .calendar-day{max-width:none;border-radius:5px;align-items:flex-start;justify-content:flex-start;padding:5px 6px}
+.progress-calendar.style-box .calendar-day.selected{transform:none}
+.progress-calendar.style-box .calendar-day.future:not(.selected){box-shadow:inset 0 0 0 1px var(--line)}
+.progress-calendar.style-emoji .calendar-day,html[data-theme="dark"] .progress-calendar.style-emoji .calendar-day{background:transparent}
+.calendar-day svg{width:100%;height:100%;display:block}
+.style-emoji .calendar-day.future:not(.selected){opacity:.55}
+.mood-mascot{display:none;position:absolute;right:14px;top:18px;width:104px;height:104px;z-index:1}
+.mood-mascot svg{width:100%;height:100%;overflow:visible}
+html[data-mood] .mood-mascot{display:block}
+html[data-mood] .hero:before,html[data-mood] .hero:after,html[data-mood] .floating-shape{display:none}
+html[data-mood="green"]{--bg:#e4f8e9;--lav:#9fe3b5;--lav-deep:#2f9e58;--line:#cfebd7}
+html[data-mood="yellow"]{--bg:#fff6d6;--lav:#ffe083;--lav-deep:#c58f00;--line:#f1e2ac}
+html[data-mood="red"]{--bg:#fde6e8;--lav:#f9a8b4;--lav-deep:#c93c4e;--line:#f3cbd0}
+html[data-theme="dark"][data-mood="green"]{--bg:#0f1f16;--lav:#2f6b45;--line:#294234}
+html[data-theme="dark"][data-mood="yellow"]{--bg:#221d0d;--lav:#7a6420;--line:#453c1f}
+html[data-theme="dark"][data-mood="red"]{--bg:#261215;--lav:#7a2f3d;--line:#4a2a30}
+html[data-mood] .hero{background:var(--lav)}
+html[data-theme="dark"][data-mood] .hero .eyebrow,html[data-theme="dark"][data-mood] .hero h1,html[data-theme="dark"][data-mood] .hero p{color:#fff}
+html[data-mood="green"] .mood-body{animation:mood-jump 1.1s ease-in-out infinite}
+html[data-mood="yellow"] .mood-body{animation:mood-sway 3s ease-in-out infinite}
+html[data-mood="red"] .mood-body{animation:mood-droop 2.6s ease-in-out infinite}
+.mood-body,.mood-tear,.mood-spark{transform-box:fill-box;transform-origin:50% 100%}
+.mood-tear{animation:mood-tear 1.4s ease-in infinite}
+.mood-spark{transform-origin:center;animation:mood-spark 1.3s ease-in-out infinite}
+@keyframes mood-jump{0%,100%{transform:translateY(0) scale(1.05,.95)}50%{transform:translateY(-9px) scale(.97,1.03)}}
+@keyframes mood-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes mood-droop{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.93)}}
+@keyframes mood-tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(22px);opacity:0}}
+@keyframes mood-spark{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mood-mascot *{animation:none!important}}
 .calendar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;font-size:11px;color:var(--muted)}
 .calendar-legend span{display:inline-flex;align-items:center;gap:6px}
 .calendar-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -534,6 +576,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
         <p id="heroCaption">Build discipline, one small promise at a time.</p>
       </div>
       <div class="floating-shape" aria-hidden="true"></div>
+      <div class="mood-mascot" id="moodMascot" role="img"></div>
       <div class="hero-bottom">
         <span class="soft-pill" id="heroDay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3m8-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/></svg><span>Day 1 / 30</span></span>
         <button class="hero-cta" id="heroCta">Set my first habit ↗</button>
@@ -587,6 +630,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
     </div>
     <div class="panel">
       <div class="panel-title"><h3 id="calendarPanelTitle">30-day calendar</h3><span class="count-label" id="calendarRangeLabel">Challenge days</span></div>
+      <div class="cal-styles" id="calendarStyles" role="group" aria-label="Calendar style"><button type="button" data-cal-style="circle">Circle</button><button type="button" data-cal-style="box">Box</button><button type="button" data-cal-style="emoji">Emoji</button></div>
       <div class="progress-calendar" id="progressCalendar" aria-label="30-day challenge calendar"></div>
       <div class="calendar-legend"><span><i style="background:#f9a8b4"></i>Red · half or less</span><span><i style="background:#fde68a"></i>Yellow · over half</span><span><i style="background:#9fe3b5"></i>Green · ≤2 missed</span></div>
       <div class="calendar-selected">
@@ -910,7 +954,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
   let nativeNotificationPlugin = null;
   const nativeReminderId = 3001;
   const nativeTestId = 3002;
-  const newState = () => ({startDate:todayISO(),duration:30,profile:{name:'',challengeTitle:''},habits:[],checks:{},notes:{},goals:[],settings:{dailyReminderEnabled:false,reminderTime:'09:00',lastReminderDate:'',theme:'light'}});
+  const newState = () => ({startDate:todayISO(),duration:30,profile:{name:'',challengeTitle:''},habits:[],checks:{},notes:{},goals:[],settings:{dailyReminderEnabled:false,reminderTime:'09:00',lastReminderDate:'',theme:'light',calendarStyle:'circle'}});
   const isPlainObject = v => v!==null && typeof v==='object' && !Array.isArray(v);
   const validISO = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s||'')) && !isNaN(dateFromISO(s).getTime());
   // Turns any saved/imported object into a complete, safe state so a missing field can never break the app.
@@ -945,6 +989,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
       if(typeof st.reminderTime==='string'&&/^\d{2}:\d{2}$/.test(st.reminderTime))out.settings.reminderTime=st.reminderTime;
       if(typeof st.lastReminderDate==='string')out.settings.lastReminderDate=st.lastReminderDate;
       if(['light','dark'].includes(st.theme))out.settings.theme=st.theme;
+      if(['circle','box','emoji'].includes(st.calendarStyle))out.settings.calendarStyle=st.calendarStyle;
     }
     return out;
   }
@@ -1064,10 +1109,58 @@ html[data-theme="dark"] .coach-send{color:#171821}
     return missed<=2?'green':'yellow';
   }
   function allDoneDays(){let n=0;for(let d=1;d<=challengeDuration();d++)if(isDayDone(d))n++;return n;}
+  // Mood of the app today, from yesterday's result (same color rule as the calendar).
+  function yesterdayMood(){
+    const day=dayDiff(todayISO(),state.startDate);
+    if(day<1||day>challengeDuration())return '';
+    const total=habitsForDay(day).length;
+    if(!total)return '';
+    const done=doneCount(day);
+    if(done*2<=total)return 'red';
+    return total-done<=2?'green':'yellow';
+  }
+  const moodText={green:'Great work yesterday. Keep the fire going!',yellow:'Good effort yesterday. Push a little more today.',red:'Yesterday was hard. Today is a fresh start. You can do it!'};
+  function moodCharacter(mood){
+    const ink='fill="none" stroke="#171821" stroke-width="5" stroke-linecap="round"';
+    const fill={green:'#3fc76f',yellow:'#ffd23f',red:'#f4565f'}[mood];
+    const eye=x=>`<circle cx="${x}" cy="46" r="9" fill="#171821"/><circle cx="${x+3}" cy="43" r="3.2" fill="#fff"/>`;
+    const face={
+      green:`${eye(35)}${eye(65)}<path d="M33 61q17 27 34 0z" fill="#171821"/><ellipse cx="21" cy="62" rx="7" ry="4" fill="#ff9aa8"/><ellipse cx="79" cy="62" rx="7" ry="4" fill="#ff9aa8"/>`,
+      yellow:`${eye(35)}${eye(65)}<path d="M37 68h26" ${ink}/>`,
+      red:`${eye(35)}${eye(65)}<path d="M25 33l17-7M75 33l-17-7M35 74q15-16 30 0" ${ink}/><path class="mood-tear" d="M27 55q8 11 0 14-8-3 0-14" fill="#bfe6ff"/><path class="mood-tear" style="animation-delay:.7s" d="M73 55q8 11 0 14-8-3 0-14" fill="#bfe6ff"/>`
+    }[mood];
+    const spark=(x,y,d)=>`<path class="mood-spark" style="animation-delay:${d}s" d="M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#fff"/>`;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="mood-body"><circle cx="50" cy="52" r="45" fill="${fill}"/>${face}</g>${mood==='green'?spark(8,18,0)+spark(92,26,.4)+spark(86,88,.8):''}</svg>`;
+  }
+  function applyMood(){
+    const mood=yesterdayMood(),root=document.documentElement,mascot=$('moodMascot');
+    if(mood)root.setAttribute('data-mood',mood);else root.removeAttribute('data-mood');
+    if(mascot.dataset.mood!==mood){mascot.dataset.mood=mood;mascot.innerHTML=mood?moodCharacter(mood):'';}
+    mascot.setAttribute('aria-label',mood?moodText[mood]:'');
+    const meta=$('themeColorMeta');
+    if(meta&&mood)meta.content=getComputedStyle(root).getPropertyValue('--bg').trim();
+  }
+  // Emoji fall like snow each time the app is opened, in the color of yesterday's result.
+  function rainMood(){
+    const mood=yesterdayMood();
+    document.querySelector('.mood-rain')?.remove();
+    if(!mood||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const layer=document.createElement('div');layer.className='mood-rain';layer.setAttribute('aria-hidden','true');
+    for(let i=0;i<28;i++){
+      const drop=document.createElement('span'),size=18+Math.random()*22;
+      drop.style.cssText=`left:${Math.random()*94}%;width:${size}px;height:${size}px;animation-duration:${2.6+Math.random()*2}s;animation-delay:${Math.random()*1.8}s;--drift:${Math.random()*60-30}px;--turn:${Math.random()*180-90}deg`;
+      drop.innerHTML=calendarFace(mood);
+      layer.append(drop);
+    }
+    document.body.append(layer);
+    window.clearTimeout(rainMood.timer);
+    rainMood.timer=window.setTimeout(()=>layer.remove(),6600);
+  }
   function applyTheme(){
     const theme=state.settings?.theme==='dark'?'dark':'light';
     document.documentElement.setAttribute('data-theme',theme);
     const meta=$('themeColorMeta');if(meta)meta.content=theme==='dark'?'#111218':'#f2edff';
+    applyMood();
   }
   function notify(message){
     const el=$('toast');el.textContent=message;el.classList.add('show');
@@ -1103,6 +1196,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
     const finished=todayISO()>endDate;
     const todayHabits=habitsForDay(challengeDay());
     $('heroCaption').textContent=finished?`Your ${challengeDuration()}-day challenge has reached its end date. Review your progress or adjust your next goal.`:todayHabits.length?`${todayHabits.length} habit${todayHabits.length===1?'':'s'} for today. Keep showing up for yourself.`:'Build discipline, one small promise at a time.';
+    const mood=yesterdayMood();if(mood&&!finished)$('heroCaption').textContent=moodText[mood];
     $('heroDay').innerHTML=icons.calendar+`<span>Day ${day} / ${challengeDuration()}</span>`;
     $('heroCta').textContent=state.habits.length?'View my habits ↗':'Set my first habit ↗';
   }
@@ -1117,7 +1211,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
       const button=document.createElement('button');
       button.className='week-day'+(day===selectedDay?' active':'')+(isFuture(day)?' future':'')+(isDayDone(day)?' complete':'');
       button.setAttribute('aria-label',`Day ${day}, ${formatDate(date)}`);
-      button.innerHTML=`<span class="dow">${formatDate(date,{weekday:'short'}).slice(0,3)}</span><span class="date-num">${dateFromISO(date).getDate()}</span><span class="dot"></span>`;
+      button.innerHTML=`<span class="dow">${formatDate(date,{weekday:'short'}).slice(0,3)}</span><span class="date-num">${dateFromISO(date).getDate()}</span><span class="week-face">${calendarFace(isFuture(day)?'':dayLevel(day))}</span>`;
       button.addEventListener('click',()=>{selectedDay=day;renderHome();});
       wrap.append(button);
     }
@@ -1194,10 +1288,23 @@ html[data-theme="dark"] .coach-send{color:#171821}
       wrap.append(bar,label);chart.append(wrap);
     }
   }
+  // Face for the emoji calendar style: green smiles, yellow is neutral, red is sad, no result is a grey dash.
+  function calendarFace(level){
+    const fill={green:'#3fc76f',yellow:'#ffd23f',red:'#f4565f'}[level];
+    if(!fill)return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#8e8c99" fill-opacity=".22"/><path d="M14 20h12" stroke="#8e8c99" stroke-width="3" stroke-linecap="round"/></svg>';
+    const mouth={green:'M12 24q8 10 16 0',yellow:'M13 27h14',red:'M12 30q8-10 16 0'}[level];
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${fill}"/><circle cx="14" cy="16" r="2.8" fill="#171821"/><circle cx="26" cy="16" r="2.8" fill="#171821"/><path d="${mouth}" fill="none" stroke="#171821" stroke-width="3" stroke-linecap="round"/></svg>`;
+  }
   function renderChallengeCalendar(){
     const calendar=$('progressCalendar');
     if(!calendar)return;
     calendar.innerHTML='';
+    const style=state.settings?.calendarStyle||'circle';
+    calendar.className='progress-calendar style-'+style;
+    document.querySelectorAll('#calendarStyles button').forEach(b=>{
+      b.setAttribute('aria-pressed',b.dataset.calStyle===style?'true':'false');
+      b.onclick=()=>{state.settings.calendarStyle=b.dataset.calStyle;persist();renderChallengeCalendar();};
+    });
     const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
     weekdays.forEach(dayName=>{
       const label=document.createElement('div');
@@ -1220,7 +1327,7 @@ html[data-theme="dark"] .coach-send{color:#171821}
       button.className='calendar-day'+(dayLevel(day)?' level-'+dayLevel(day):'')+(day===challengeDay()?' today':'')+(day===selectedDay?' selected':'')+(isFuture(day)?' future':'');
       button.setAttribute('aria-label',`Challenge day ${day}, ${formatDate(date,{weekday:'long',month:'short',day:'numeric'})}, ${count} of ${habitsForDay(day).length} habits completed`);
       button.setAttribute('aria-pressed',day===selectedDay?'true':'false');
-      button.innerHTML=`<span class="calendar-date">${dateFromISO(date).getDate()}</span>`;
+      button.innerHTML=style==='emoji'?calendarFace(dayLevel(day)):`<span class="calendar-date">${dateFromISO(date).getDate()}</span>`;
       button.title=`Day ${day} · ${formatDate(date)} · ${count}/${habitsForDay(day).length} habits`;
       button.addEventListener('click',()=>{
         selectedDay=day;
@@ -2025,13 +2132,19 @@ html[data-theme="dark"] .coach-send{color:#171821}
   loadState();
   selectedDay=challengeDay();
   const loadingElapsedMs = Date.now() - (window.__30DayLoadingStartedAt || Date.now());
-  window.setTimeout(()=>document.getElementById('appLoading')?.classList.add('hidden'),Math.max(0,3000-loadingElapsedMs));
+  window.setTimeout(()=>{document.getElementById('appLoading')?.classList.add('hidden');document.dispatchEvent(new Event('app-ready'));},Math.max(0,3000-loadingElapsedMs));
   renderAll();
   if(window.__30DayRecovered)setTimeout(()=>notify('Saved data could not be read. A copy was kept on this device; you can restore from a backup.'),5200);
   nativeNotificationPlugin=getNativeNotificationPlugin();
   if(nativeNotificationPlugin && state.settings.dailyReminderEnabled) scheduleNativeReminder();
   // Browser timers are best-effort; Android may pause them when the app is closed/suspended.
   window.setInterval(checkDailyReminder, 15000);
+  // When the date changes while the app is open or resumed, show the new day and its mood.
+  let shownDate=todayISO();
+  function checkNewDay(){if(todayISO()===shownDate)return;shownDate=todayISO();selectedDay=challengeDay();renderAll();}
+  window.setInterval(checkNewDay,30000);
+  document.addEventListener('app-ready',rainMood,{once:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNewDay();rainMood();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDailyReminder();});
   window.addEventListener('focus',checkDailyReminder);
 })();
