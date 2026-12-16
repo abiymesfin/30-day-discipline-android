@@ -28,12 +28,16 @@ jobs:
           echo "$(dirname "${SDKMANAGER}")" >> "$GITHUB_PATH"
           yes | "${SDKMANAGER}" --licenses >/dev/null || true
           "${SDKMANAGER}" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Check web files are current
+        run: cmp index.html www/index.html && cmp service-worker.js www/service-worker.js
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
       - name: Sync Capacitor Android project
         run: npx cap sync android
       - name: Build debug APK
-        run: cd android && ./gradlew --no-daemon --stacktrace assembleDebug
+        run: |
+          cmp www/index.html android/app/src/main/assets/public/index.html
+          cd android && chmod +x gradlew && ./gradlew --no-daemon --stacktrace assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
